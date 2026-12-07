@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.1.8](https://github.com/wittdennis/container-calibre-web/compare/18b88ea6decdd442b610b5c11d7eb1f933e54c10..1.1.8) - 2026-12-07
+#### Bug Fixes
+- (**deps**) update dependency kepubify to v5.1.0 - ([00f9dfc](https://github.com/wittdennis/container-calibre-web/commit/00f9dfc9a8e523aff929b52ae2cbc0a4ef2a31d6)) - wittdennis-renovate[bot]
+- (**deps**) update dependency calibre to v9.20.0 - ([5278dc7](https://github.com/wittdennis/container-calibre-web/commit/5278dc7ee4fe1c8057af11cf1adba45628260596)) - wittdennis-renovate[bot]
+#### Continuous Integration
+- (**deps**) update wittdennis/pipelines action to v2.0.78 - ([871b178](https://github.com/wittdennis/container-calibre-web/commit/871b17835dc8a2698f681239fda5becf0804101c)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.77 - ([04faea3](https://github.com/wittdennis/container-calibre-web/commit/04faea3ce08cf2f120ca171f3ecc00eeb210ad08)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.76 - ([18b88ea](https://github.com/wittdennis/container-calibre-web/commit/18b88ea6decdd442b610b5c11d7eb1f933e54c10)) - wittdennis-renovate[bot]
+
+- - -
+
 ## [1.1.7](https://github.com/wittdennis/container-calibre-web/compare/d0a0208c13f73171d535e1a210813757802a12cf..1.1.7) - 2026-11-23
 #### Bug Fixes
 - (**deps**) update dependency calibre to v9.19.0 - ([560e3f6](https://github.com/wittdennis/container-calibre-web/commit/560e3f6de45488cb533b5c56fe21c40252c34ff1)) - wittdennis-renovate[bot]
