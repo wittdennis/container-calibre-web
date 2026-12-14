@@ -72,7 +72,7 @@ RUN set -eux; \
 FROM docker.io/library/python:${PYTHON_VERSION}-slim-bookworm AS pydeps
 
 # renovate: datasource=pypi packageName=calibreweb
-ARG CALIBRE_WEB_VERSION=0.6.27
+ARG CALIBRE_WEB_VERSION=0.6.28
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
