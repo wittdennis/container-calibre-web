@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.1.9](https://github.com/wittdennis/container-calibre-web/compare/682b6a9f3a2d4a7fa41fc6b1e90c6d9b74be6f86..1.1.9) - 2026-12-15
+#### Bug Fixes
+- update calibre-web to 0.6.28 on python 3.14 and debian trixie - ([ddf1289](https://github.com/wittdennis/container-calibre-web/commit/ddf1289db6a0e4578286ef7fd00a2fea8ad57730)) - hermes-bot
+#### Continuous Integration
+- (**deps**) update wittdennis/pipelines action to v2.0.82 - ([96a1889](https://github.com/wittdennis/container-calibre-web/commit/96a188956822dd96e284eba842caed87fb0583ad)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.81 - ([8971010](https://github.com/wittdennis/container-calibre-web/commit/8971010661732ca12f78d76129da3b5b6ffe9a48)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.80 - ([55fe713](https://github.com/wittdennis/container-calibre-web/commit/55fe713e90b2595986fe42f657d121cb1740a920)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.79 - ([682b6a9](https://github.com/wittdennis/container-calibre-web/commit/682b6a9f3a2d4a7fa41fc6b1e90c6d9b74be6f86)) - wittdennis-renovate[bot]
+
+- - -
+
 ## [1.1.8](https://github.com/wittdennis/container-calibre-web/compare/18b88ea6decdd442b610b5c11d7eb1f933e54c10..1.1.8) - 2026-12-07
 #### Bug Fixes
 - (**deps**) update dependency kepubify to v5.1.0 - ([00f9dfc](https://github.com/wittdennis/container-calibre-web/commit/00f9dfc9a8e523aff929b52ae2cbc0a4ef2a31d6)) - wittdennis-renovate[bot]
