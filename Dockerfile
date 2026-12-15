@@ -13,13 +13,14 @@
 # Local build:
 #   podman build -t ghcr.io/<owner>/calibre-web:local .
 
-ARG PYTHON_VERSION=3.12
+# renovate: datasource=docker depName=docker.io/library/python versioning=docker
+ARG PYTHON_VERSION=3.14
 
 # ---------------------------------------------------------------------------
 # Stage 1: fetch and unpack the bundled binaries. curl/xz-utils live only here
 # so they stay out of the final image.
 # ---------------------------------------------------------------------------
-FROM docker.io/library/python:${PYTHON_VERSION}-slim-bookworm AS binaries
+FROM docker.io/library/python:${PYTHON_VERSION}-slim-trixie AS binaries
 
 # Provided automatically for the target platform (amd64 | arm64).
 ARG TARGETARCH
@@ -69,27 +70,32 @@ RUN set -eux; \
 # Stage 2: build the Python environment. python-ldap has no wheels, so it needs
 # a compiler plus the LDAP/SASL headers — none of which reach the final image.
 # ---------------------------------------------------------------------------
-FROM docker.io/library/python:${PYTHON_VERSION}-slim-bookworm AS pydeps
+FROM docker.io/library/python:${PYTHON_VERSION}-slim-trixie AS pydeps
 
 # renovate: datasource=pypi packageName=calibreweb
-ARG CALIBRE_WEB_VERSION=0.6.27
+ARG CALIBRE_WEB_VERSION=0.6.28
+# renovate: datasource=pypi packageName=pyopenssl
+ARG PYOPENSSL_VERSION=26.5.1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
-        libldap2-dev \
+        libldap-dev \
         libsasl2-dev \
     && rm -rf /var/lib/apt/lists/*
 
 RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir --upgrade pip \
     && /opt/venv/bin/pip install --no-cache-dir \
-        "calibreweb[comics,gdrive,gmail,goodreads,kobo,ldap,metadata,oauth]==${CALIBRE_WEB_VERSION}"
+        "calibreweb[comics,gdrive,gmail,goodreads,kobo,ldap,metadata,oauth]==${CALIBRE_WEB_VERSION}" \
+    # PyDrive2 caps pyOpenSSL at a version incompatible with cryptography>=50,
+    # which crashes startup (janeczku/calibre-web#3783).
+    && /opt/venv/bin/pip install --no-cache-dir --no-deps "pyOpenSSL==${PYOPENSSL_VERSION}"
 
 # ---------------------------------------------------------------------------
 # Stage 3: runtime image.
 # ---------------------------------------------------------------------------
-FROM docker.io/library/python:${PYTHON_VERSION}-slim-bookworm
+FROM docker.io/library/python:${PYTHON_VERSION}-slim-trixie
 
 ENV \
     # Calibre-Web: settings db (app.db), cache and port. Defaults for these point
@@ -122,10 +128,10 @@ ENV \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libmagic1 \
-        libldap-2.5-0 \
+        libldap2 \
         libsasl2-2 \
         libsasl2-modules \
-        libmagickwand-6.q16-6 \
+        libmagickwand-7.q16-10 \
         ghostscript \
         unar \
         libfontconfig1 \
@@ -134,8 +140,8 @@ RUN apt-get update \
         libegl1 \
         libopengl0 \
         libnss3 \
-        libglib2.0-0 \
-        libasound2 \
+        libglib2.0-0t64 \
+        libasound2t64 \
         libxcb-cursor0 \
         libxkbcommon0 \
         libxkbfile1 \
@@ -146,15 +152,16 @@ RUN apt-get update \
         libxi6 \
         libxrender1 \
         libxext6 \
+        libxfixes3 \
         libx11-xcb1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Debian ships ImageMagick with the Ghostscript-backed coders disabled, which
 # also blocks the PDF read Calibre-Web needs for cover extraction. Only PDF is
 # re-enabled, and read-only: PS/EPS/XPS stay off.
-RUN sed -i '/pattern="PDF"/d' /etc/ImageMagick-6/policy.xml \
+RUN sed -i '/pattern="PDF"/d' /etc/ImageMagick-7/policy.xml \
     && sed -i 's|</policymap>|  <policy domain="coder" rights="read" pattern="PDF" />\n</policymap>|' \
-        /etc/ImageMagick-6/policy.xml
+        /etc/ImageMagick-7/policy.xml
 
 # Calibre-Web plus its optional dependencies.
 COPY --from=pydeps /opt/venv /opt/venv
