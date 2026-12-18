@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.1.10](https://github.com/wittdennis/container-calibre-web/compare/0e9da02f76000c06dc05e6b6c5a8630d57aaa7a7..1.1.10) - 2026-12-18
+#### Bug Fixes
+- (**deps**) update dependency calibre to v9.21.0 - ([0e9da02](https://github.com/wittdennis/container-calibre-web/commit/0e9da02f76000c06dc05e6b6c5a8630d57aaa7a7)) - wittdennis-renovate[bot]
+
+- - -
+
 ## [1.1.9](https://github.com/wittdennis/container-calibre-web/compare/682b6a9f3a2d4a7fa41fc6b1e90c6d9b74be6f86..1.1.9) - 2026-12-15
 #### Bug Fixes
 - update calibre-web to 0.6.28 on python 3.14 and debian trixie - ([ddf1289](https://github.com/wittdennis/container-calibre-web/commit/ddf1289db6a0e4578286ef7fd00a2fea8ad57730)) - hermes-bot
